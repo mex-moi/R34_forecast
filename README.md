@@ -16,7 +16,7 @@ This repository is organized for a Western North Pacific `0-24h` `R34` forecasti
 R34_forecast/
   configs/               Experiment and data configs
   data/                  Raw, interim, and processed data roots
-  docs/                  Architecture, contracts, runbook, and status docs
+  docs/                  Architecture, contracts, plans, runbook, and status docs
   experiments/           Experiment registry and result exports
   notebooks/             EDA and case-study notebooks
   scripts/               Thin CLI contract definitions
@@ -32,10 +32,7 @@ R34_forecast/
 - [Project status](./docs/project_status/PROJECT_STATUS.md)
 - [Task prompt template](./docs/project_status/TASK_PROMPT_TEMPLATE.md)
 - [T0 task prompts](./docs/project_status/T0_TASK_PROMPTS.md)
-- [Research plan](./r34_forecast_research_plan.md)
-- [Data and experiment plan](./r34_forecast_data_experiment_plan.md)
-- [Paper writing plan](./r34_forecast_paper_writing_plan.md)
-- [Multi-thread collaboration plan](./r34_forecast_multi_thread_collaboration_plan.md)
+- [Planning docs index](./docs/plans/README.md)
 
 ## Canonical sources of truth
 
@@ -57,3 +54,6 @@ The Markdown file in the same folder is explanatory only.
 - Use [experiment_registry.csv](./experiments/experiment_registry.csv) and milestone tags rather than long-lived experiment branches.
 - Keep raw data, interim data, processed data, checkpoints, logs, and local caches out of Git history.
 - Detailed rules live in [docs/git_strategy.md](./docs/git_strategy.md).
+
+
+

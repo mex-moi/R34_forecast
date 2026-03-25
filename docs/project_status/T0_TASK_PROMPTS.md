@@ -35,7 +35,7 @@ Template source: [TASK_PROMPT_TEMPLATE.md](./TASK_PROMPT_TEMPLATE.md)
 上下文文档：
 - docs/project_status/PROJECT_STATUS.md
 - docs/project_architecture.md
-- r34_forecast_engineering_implementation_plan.md
+- docs/plans/r34_forecast_engineering_implementation_plan.md
 
 上下文代码：
 - src/r34_forecast/data/contracts.py
@@ -121,7 +121,7 @@ next action:
 上下文文档：
 - docs/project_status/PROJECT_STATUS.md
 - docs/project_architecture.md
-- r34_forecast_engineering_implementation_plan.md
+- docs/plans/r34_forecast_engineering_implementation_plan.md
 
 上下文代码：
 - src/r34_forecast/data/build_dataset/sample_index.py
@@ -208,7 +208,7 @@ next action:
 上下文文档：
 - docs/project_status/PROJECT_STATUS.md
 - docs/project_architecture.md
-- r34_forecast_engineering_implementation_plan.md
+- docs/plans/r34_forecast_engineering_implementation_plan.md
 
 上下文代码：
 - src/r34_forecast/data/build_dataset/manifest.py
@@ -295,7 +295,7 @@ next action:
 - docs/project_status/PROJECT_STATUS.md
 - docs/project_architecture.md
 - scripts/README.md
-- r34_forecast_engineering_implementation_plan.md
+- docs/plans/r34_forecast_engineering_implementation_plan.md
 
 上下文代码：
 - src/r34_forecast/train/config.py
@@ -444,5 +444,6 @@ recommended next iteration:
 handoff to:
 next action:
 ```
+
 
 
