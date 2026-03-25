@@ -1,0 +1,2 @@
+sample_id,storm_id,storm_name,season,basin,split,t0,input_times,image_cube_id,current_r34,history_r34,target_r34_0h,target_r34_6h,target_r34_12h,target_r34_18h,target_r34_24h
+WP012024_202408150000,WP012024,TALIA,2024,western_north_pacific,test,2024-08-15T00:00:00Z,"[""2024-08-14T18:00:00Z"", ""2024-08-15T00:00:00Z""]",WP012024_202408150000,75.0,"[65.0, 75.0]",75.0,85.0,95.0,105.0,115.0

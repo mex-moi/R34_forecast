@@ -1,0 +1,26 @@
+task:
+  basin: "western_north_pacific"
+  label_target: "r34_mean"
+  horizons_hours: [0, 6, 12, 18, 24]
+
+labels:
+  primary_source: "jtwc"
+  secondary_source: "ibtracs"
+  years: [2016, 2024]
+  require_valid_r34: true
+
+imagery:
+  platform: "himawari"
+  channels: ["B08", "B09", "B10", "B11", "B13", "B15"]
+  history_hours: 6
+  frame_interval_hours: 1
+  scales:
+    inner:
+      size_px: 256
+    outer:
+      size_px: 512
+
+splits:
+  train_years: [2016, 2017, 2018, 2019, 2020, 2021]
+  val_years: [2022]
+  test_years: [2023, 2024]

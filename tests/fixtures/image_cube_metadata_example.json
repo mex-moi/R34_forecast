@@ -1,0 +1,15 @@
+{
+  "artifact_name": "image_cube",
+  "version": "v0_metadata_example",
+  "storage_format": "zarr",
+  "dimensions": {
+    "time": 7,
+    "scale": 2,
+    "channel": 6,
+    "y": 256,
+    "x": 256
+  },
+  "channels": ["B08", "B09", "B10", "B11", "B13", "B15"],
+  "sample_key_fields": ["sample_id", "storm_id", "t0"],
+  "notes": "Metadata example only; no binary image fixture is introduced in this stabilization round."
+}

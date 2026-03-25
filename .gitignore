@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+pytest-cache-files-*/
+
+# Packaging
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Data artifacts
+/data/raw/**
+/data/interim/**
+/data/processed/**
+!/data/README.md
+!/data/raw/.gitkeep
+!/data/interim/.gitkeep
+!/data/processed/.gitkeep
+!/data/raw/**/.gitkeep
+!/data/interim/**/.gitkeep
+!/data/processed/**/.gitkeep
+
+# Experiment outputs
+/experiments/logs/**
+/experiments/checkpoints/**
+/experiments/tmp/**
+!/experiments/logs/.gitkeep
+!/experiments/checkpoints/.gitkeep
+!/experiments/tmp/.gitkeep
+
+# Notebooks
+.ipynb_checkpoints/

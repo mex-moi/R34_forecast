@@ -1,0 +1,15 @@
+run:
+  experiment_name: "baseline_suite"
+  seed: 42
+
+baselines:
+  - name: "persistence"
+  - name: "linear_trend"
+    lookback_steps: 3
+    history_step_hours: 6
+  - name: "single_frame_cnn"
+    status: "todo"
+
+metrics:
+  primary: ["mae", "rmse", "bias", "corr"]
+  grouped_by: ["size_regime", "trend_regime", "day_night", "coast_regime"]

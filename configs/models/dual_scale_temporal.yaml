@@ -1,0 +1,23 @@
+run:
+  experiment_name: "dual_scale_temporal"
+  seed: 42
+
+model:
+  name: "dual_scale_temporal"
+  encoder:
+    type: "cnn2d"
+    hidden_dim: 128
+    share_weights: true
+  temporal:
+    type: "temporal_convolution"
+    hidden_dim: 192
+    layers: 4
+  heads:
+    predict_vmax: true
+    quantiles: [0.1, 0.5, 0.9]
+
+optimization:
+  epochs: 50
+  batch_size: 8
+  learning_rate: 0.0003
+  loss: "huber"

@@ -1,0 +1,7 @@
+storm_id,storm_name,time,season,basin,lat,lon,vmax,r34_ne,r34_se,r34_sw,r34_nw,r34_mean,source
+WP012024,TALIA,2024-08-14T18:00:00Z,2024,western_north_pacific,18.0,132.5,65,80,70,60,50,65.0,jtwc
+WP012024,TALIA,2024-08-15T00:00:00Z,2024,western_north_pacific,18.5,132.0,70,90,80,70,60,75.0,jtwc
+WP012024,TALIA,2024-08-15T06:00:00Z,2024,western_north_pacific,19.0,131.5,75,100,90,80,70,85.0,jtwc
+WP012024,TALIA,2024-08-15T12:00:00Z,2024,western_north_pacific,19.6,131.0,80,110,100,90,80,95.0,jtwc
+WP012024,TALIA,2024-08-15T18:00:00Z,2024,western_north_pacific,20.1,130.5,85,120,110,100,90,105.0,jtwc
+WP012024,TALIA,2024-08-16T00:00:00Z,2024,western_north_pacific,20.7,130.0,90,130,120,110,100,115.0,jtwc

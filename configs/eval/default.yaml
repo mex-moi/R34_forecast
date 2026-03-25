@@ -1,0 +1,11 @@
+metrics:
+  point: ["mae", "rmse", "bias", "corr"]
+  probabilistic: ["pinball", "coverage_p10_p90"]
+
+grouped_evaluation:
+  enabled: true
+  groups: ["size_regime", "trend_regime", "day_night", "coast_regime"]
+
+case_studies:
+  enabled: true
+  min_examples: 3

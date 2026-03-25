@@ -1,0 +1,17 @@
+# type(scope): summary [T4-01 R1 I1]
+#
+# Allowed types:
+# - feat
+# - fix
+# - docs
+# - refactor
+# - chore
+# - spike
+#
+# Example:
+# feat(train): add baseline runner [T4-01 R1 I1]
+#
+# Before merging to main, confirm:
+# - this commit contains one logical change
+# - shared-contract edits also update docs, fixtures, tests, and PROJECT_STATUS.md
+# - no raw data, checkpoints, logs, caches, or notebook bulk outputs are staged
