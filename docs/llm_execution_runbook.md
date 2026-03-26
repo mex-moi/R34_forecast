@@ -52,7 +52,66 @@ Read-only unless the task explicitly says otherwise:
 
 ## 4. Standard commands
 
-Canonical environment install:
+Verified local CPU environment on this machine (`2026-03-26`):
+
+- Conda root: `D:\miniconda`
+- Environment prefix: `D:\miniconda\envs\r34_forecast`
+- `python --version`: `3.11.15`
+- Editable install completed with `python -m pip install -e . --no-deps`
+- Import smoke passed for `numpy`, `pandas`, `pyarrow`, `yaml`, `xarray`, `zarr`, `torch`, and `r34_forecast`
+- `python -m compileall src tests` passed
+- `python -m pytest -q` passed with `12 passed, 12 subtests passed`
+- `r34_forecast_gpu` remains a template-only environment on this machine.
+
+Recommended Conda environment install on Windows PowerShell:
+
+```powershell
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision cpuonly -c pytorch -c conda-forge
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast
+python -m pip install -e . --no-deps
+```
+
+GPU environment template for a later NVIDIA machine:
+
+```powershell
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast_gpu python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision pytorch-cuda=12.1 -c pytorch -c nvidia -c conda-forge
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast_gpu
+python -m pip install -e . --no-deps
+```
+
+Manual setup with the Tsinghua mirror:
+
+```powershell
+$condarc = Join-Path $env:TEMP "condarc-tuna-r34.yml"
+Set-Content -Path $condarc -Value @(
+  "channels:",
+  "  - pytorch",
+  "  - conda-forge",
+  "show_channel_urls: true",
+  "default_channels:",
+  "  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main",
+  "  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r",
+  "  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2",
+  "custom_channels:",
+  "  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud",
+  "  pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud",
+  "  nvidia: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud"
+)
+
+$env:CONDARC = $condarc
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision cpuonly -c pytorch -c conda-forge --solver classic
+```
+
+GPU installation with the same mirror configuration:
+
+```powershell
+$env:CONDARC = $condarc
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast_gpu python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision pytorch-cuda=12.1 -c pytorch -c nvidia -c conda-forge --solver classic
+```
+
+Fallback non-Conda bootstrap:
 
 ```powershell
 python -m pip install -e ".[dev]"
@@ -69,6 +128,23 @@ Canonical test command:
 ```powershell
 python -m pytest -q
 ```
+
+Suggested import smoke inside the activated Conda environment:
+
+```powershell
+python -c "import numpy,pandas,pyarrow,yaml,xarray,zarr,torch,r34_forecast"
+```
+
+Additional GPU validation on the target machine:
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available())"
+python -c "import torch; print(torch.version.cuda)"
+```
+
+Use `conda create` as the default setup flow. Keep `environment.yml` and `environment.gpu.yml` as reference manifests that mirror the documented package sets. This repository is currently verified against `D:\miniconda`; use the GPU package set only on an NVIDIA machine, and confirm the driver supports `CUDA 12.1` before installation. If the driver does not support `CUDA 12.1`, adjust `pytorch-cuda` to a compatible version before installation.
+
+If `conda` reports `non-default solver backend (libmamba) ... not recognized`, rerun the create command with `--solver classic`.
 
 If install or test bootstrap fails because dependencies cannot be downloaded or are missing locally, record the blocker precisely. Do not workaround by changing the contract to match the broken environment.
 
@@ -136,3 +212,7 @@ Every new task prompt that touches a shared contract must cite:
 - the drift rules in `docs/project_status/PROJECT_STATUS.md`
 
 A prompt is not considered ready for execution until these references are present.
+
+
+
+

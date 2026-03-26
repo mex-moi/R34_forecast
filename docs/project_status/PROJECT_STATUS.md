@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-Last updated: `2026-03-25`
+Last updated: `2026-03-26`
 Overall phase: `Phase A - infrastructure and contracts`
 Overall status: `in_progress`
 Coordinator: `thread 0`
@@ -17,6 +17,7 @@ Current project state:
 - Core configs for data, baselines, model, and evaluation already exist.
 - Machine-readable schemas for `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0` are now frozen in code.
 - Human-readable contract docs, frozen fixtures, contract tests, and the execution runbook now exist.
+- A local CPU development environment is now verified on this machine at D:\miniconda\envs\r34_forecast.
 - The end-to-end runnable pipeline is not finished yet.
 
 Recommended current focus:
@@ -33,7 +34,7 @@ Recommended current focus:
 
 | Milestone | Status | Owner thread | Exit criteria | Current note |
 | --- | --- | --- | --- | --- |
-| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, and CSV registry are now frozen; thin CLI wrappers and local bootstrap still need follow-through |
+| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, and the local CPU bootstrap on `D:\miniconda` are now verified; thin CLI wrappers still need follow-through |
 | B. Label parsing and manifest | `not_started` | `1` | `storm_manifest_v1` generated with QC notes | JTWC parser is still a stub |
 | C. Image cube build | `not_started` | `2` | `image_cube_v1` generated with channel stats and QC notes | Crop geometry exists, image ingestion/build pipeline is missing |
 | D. Sample index and EDA | `not_started` | `3` | `sample_index_v1` generated with split checks and distribution report | Validation helpers exist, full builder is missing |
@@ -55,11 +56,11 @@ Recommended current focus:
 
 | Thread | Focus | Status | Completed so far | Current blocker | Next action |
 | --- | --- | --- | --- | --- | --- |
-| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry | Thin CLI wrappers and local dev bootstrap still need follow-through | Maintain `PROJECT_STATUS`, record drift decisions, and hand frozen contracts to downstream threads |
+| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, and local CPU environment docs | Thin CLI wrappers still need follow-through | Maintain `PROJECT_STATUS`, record drift decisions, and hand frozen contracts to downstream threads |
 | `1` | Labels and metadata | `partial` | JTWC column normalization, required-column checks, IBTrACS crosswalk helper | `parse_best_track_table()` is not implemented | Finish JTWC parser and confirm final manifest fields |
 | `2` | Satellite imagery and crops | `partial` | Himawari channel metadata, frame schedule helper, crop window helper | No reader, aligner, or `image_cube` writer yet | Define raw-image adapter and `image_cube` build path |
 | `3` | Sample building and EDA | `partial` | Manifest validation, `r34_mean` helper, target column naming, split leakage check | No full sample assembly logic and no EDA outputs yet | Implement sample index builder after upstream contracts freeze |
-| `4` | Training framework and baselines | `partial` | YAML loader, persistence baseline, linear-trend baseline | Baseline run pipeline and local environment bootstrap are still pending | Run `python -m pip install -e ".[dev]"` locally and add runnable baseline pipeline |
+| `4` | Training framework and baselines | `partial` | YAML loader, persistence baseline, linear-trend baseline, and verified local CPU environment on `D:\miniconda\envs\r34_forecast` | Baseline run pipeline is still pending | Validate baseline configs against the verified local environment and add a runnable baseline pipeline |
 | `5` | Main model and ablations | `blocked` | Model spec dataclasses and config file | No training skeleton, no forward pass, data not frozen | Wait for frozen `sample_index` and baseline pipeline, then implement model core |
 | `6` | Evaluation and paper support | `partial` | Core metrics and grouped evaluation helper | No result export, grouped report writer, or case-study pipeline | Add result formatting/export once baseline runs are available |
 
@@ -68,7 +69,6 @@ Recommended current focus:
 | Blocker | Impact | Owner | Resolution target |
 | --- | --- | --- | --- |
 | `scripts/` still has documented contracts but no runnable thin wrappers | Threads cannot hand off work through stable command entrypoints yet | `0, 4` | Add thin CLIs for build and train stages against the frozen contracts |
-| Local development environments still need bootstrap even though the canonical install command is now defined | Baseline and evaluation work may still fail locally until dependencies are installed | `0, 4` | Run `python -m pip install -e ".[dev]"` and keep the runbook command current |
 | Main model contract is ahead of data/training readiness | Thread `5` would otherwise churn on unstable interfaces | `0, 5` | Delay formal model work until data and baseline interfaces are frozen |
 | `image_cube` is still frozen only at the metadata-example level | Thread `2` still needs to turn the contract into a real builder without changing downstream interfaces | `0, 2` | Implement thread `2` against the documented metadata surface and raise drift if the contract is insufficient |
 
@@ -198,7 +198,7 @@ Task status values:
 | `P1` | `T1-01` | `1` | `R1` | `I1` | `todo` | Implement JTWC raw-file reader and normalized table loader |
 | `P1` | `T2-01` | `2` | `R1` | `I1` | `todo` | Define raw Himawari adapter and input file contract |
 | `P1` | `T3-01` | `3` | `R1` | `I1` | `todo` | Draft sample-index builder around frozen field names |
-| `P1` | `T4-01` | `4` | `R1` | `I1` | `todo` | Restore config-loading environment and baseline run contract |
+| `P1` | `T4-01` | `4` | `R1` | `I1` | `in_progress` | Restore config-loading environment and baseline run contract |
 | `P2` | `T6-01` | `6` | `R1` | `I1` | `todo` | Define result export schema for baseline and model runs |
 
 ## 10. Round-based and iterative task families
@@ -285,4 +285,6 @@ When assigning a task to any thread, use [TASK_PROMPT_TEMPLATE.md](./TASK_PROMPT
 to ensure the prompt always includes `task_id`, `round`, `iteration`, goal, context docs,
 context code, write scope, forbidden scope, deliverables, done criteria, verification,
 and the handoff format.
+
+
 

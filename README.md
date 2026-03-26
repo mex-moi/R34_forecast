@@ -34,6 +34,98 @@ R34_forecast/
 - [T0 task prompts](./docs/project_status/T0_TASK_PROMPTS.md)
 - [Planning docs index](./docs/plans/README.md)
 
+## Environment setup
+
+The recommended local bootstrap path is `conda create` plus an editable install of this package.
+
+Verified local machine setup on `2026-03-26`:
+
+- Conda root: `D:\miniconda`
+- Verified CPU environment: `D:\miniconda\envs\r34_forecast`
+- Verified Python version: `3.11.15`
+- Project install mode: editable via `python -m pip install -e . --no-deps`
+- Verification status: import smoke passed, `python -m compileall src tests` passed, `python -m pytest -q` passed with `12 passed, 12 subtests passed`
+- GPU environment is still a documented template and has not been created on this machine yet.
+
+CPU environment:
+
+```powershell
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision cpuonly -c pytorch -c conda-forge
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast
+python -m pip install -e . --no-deps
+```
+
+GPU environment template for a future NVIDIA machine:
+
+```powershell
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast_gpu python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision pytorch-cuda=12.1 -c pytorch -c nvidia -c conda-forge
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast_gpu
+python -m pip install -e . --no-deps
+```
+
+Manual setup with the Tsinghua mirror:
+
+```powershell
+$condarc = Join-Path $env:TEMP "condarc-tuna-r34.yml"
+@'
+channels:
+  - pytorch
+  - conda-forge
+show_channel_urls: true
+default_channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2
+custom_channels:
+  conda-forge: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+  pytorch: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+  nvidia: https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud
+'@ | Set-Content -Path $condarc
+
+$env:CONDARC = $condarc
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision cpuonly -c pytorch -c conda-forge --solver classic
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast
+python -m pip install -e . --no-deps
+```
+
+GPU installation with the same mirror configuration:
+
+```powershell
+$env:CONDARC = $condarc
+& 'D:\miniconda\Scripts\conda.exe' create -n r34_forecast_gpu python=3.11 pip "numpy>=1.26" "pandas>=2.2" "pyarrow>=15.0" "pyyaml>=6.0" "xarray>=2024.2" "zarr>=2.18" "pytest>=8.0" pytorch torchvision pytorch-cuda=12.1 -c pytorch -c nvidia -c conda-forge --solver classic
+& 'D:\miniconda\shell\condabin\conda-hook.ps1'
+conda activate r34_forecast_gpu
+python -m pip install -e . --no-deps
+```
+
+Notes:
+
+- `environment.yml` and `environment.gpu.yml` are reference manifests that mirror the package sets documented above.
+- The recommended setup flow is now the explicit `conda create` command shown in this section.
+- Before using the GPU environment, confirm the target machine's NVIDIA driver supports `CUDA 12.1`; if not, adjust `pytorch-cuda` to a compatible version.
+- This repository is currently verified against `D:\miniconda`; adjust the path only if you intentionally move or reinstall Conda elsewhere.
+- If `conda` reports `non-default solver backend (libmamba) ... not recognized`, rerun the create command with `--solver classic`.
+- If you do not want to use Conda, the fallback bootstrap command remains `python -m pip install -e ".[dev]"`.
+
+Suggested validation after activation:
+
+```powershell
+python --version
+python -c "import numpy,pandas,pyarrow,yaml,xarray,zarr,torch,r34_forecast"
+python -m compileall src tests
+python -m pytest -q
+```
+
+Additional GPU validation on the target machine:
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available())"
+python -c "import torch; print(torch.version.cuda)"
+```
+
 ## Canonical sources of truth
 
 During the pre-coding stabilization round, shared-contract precedence is:
