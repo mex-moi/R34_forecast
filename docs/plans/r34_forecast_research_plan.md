@@ -94,7 +94,10 @@
 ### `storm_manifest.parquet`
 每个时次一条记录，字段包括：
 - `storm_id`
+- `storm_name`
 - `time`
+- `season`
+- `basin`
 - `lat`
 - `lon`
 - `vmax`
@@ -102,8 +105,10 @@
 - `r34_se`
 - `r34_sw`
 - `r34_nw`
-- `storm_type`
-- `land_flag`
+- `r34_mean`
+- `source`
+
+若后续研究需要 `storm_type`、`land_flag` 等字段，应作为扩展项单独设计，不应视为当前冻结 `storm_manifest` contract 的组成部分。
 
 ### `image_cube.zarr`
 保存裁剪后的多通道图像块，按以下维度索引：

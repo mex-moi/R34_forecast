@@ -103,6 +103,8 @@
 - `storm_id`
 - `storm_name`
 - `time`
+- `season`
+- `basin`
 - `lat`
 - `lon`
 - `vmax`
@@ -111,9 +113,9 @@
 - `r34_sw`
 - `r34_nw`
 - `r34_mean`
-- `storm_type`
-- `land_flag`
-- `quality_flag`
+- `source`
+
+若后续需要 `storm_type`、`land_flag`、`quality_flag` 等字段，应作为未来扩展项单独评估，不应继续写作当前冻结 schema。
 
 ### `image_cube.zarr`
 维度建议：
@@ -382,7 +384,7 @@ notebooks/
 - 异常现象与备注
 
 建议输出文件：
-- `experiments/experiment_registry.md`
+- `experiments/experiment_registry.csv`
 - `experiments/result_table.csv`
 - `experiments/failure_cases.md`
 
@@ -407,11 +409,10 @@ notebooks/
 ## 13. 里程碑验收清单
 
 - [ ] 完成文献与任务冻结
-- [ ] 完成 JTWC 与 Himawari 数据清洗
+- [ ] 完成 JTWC 与 Himawari 数据清洗（其中 JTWC/T1 已于 `2026-03-26` 完成；当前未完成部分在 Himawari/T2）
 - [ ] 完成样本索引与数据集划分
 - [ ] 完成所有基线实验
 - [ ] 完成主模型与消融
 - [ ] 完成可解释性分析
 - [ ] 完成典型案例库
 - [ ] 完成最终结果表与图表导出
-

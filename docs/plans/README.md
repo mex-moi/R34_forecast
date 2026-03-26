@@ -13,6 +13,7 @@ For shared data contracts, check `src/r34_forecast/data/contracts.py`, `docs/con
 - [Engineering implementation plan](./r34_forecast_engineering_implementation_plan.md): engineering breakdown for pipelines, training, evaluation, and infrastructure.
 - [Paper writing plan](./r34_forecast_paper_writing_plan.md): paper structure, innovation framing, figures, and submission preparation.
 - [Multi-thread collaboration plan](./r34_forecast_multi_thread_collaboration_plan.md): collaboration model, thread split, and coordination workflow.
+- [T1 real-data download freeze](./t1_real_data_download_freeze.md): frozen Phase 0 acquisition and landing rules for JTWC and IBTrACS real-data QC.
 
 ## Doc groups
 

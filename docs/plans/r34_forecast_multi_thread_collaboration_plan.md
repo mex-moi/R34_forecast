@@ -32,7 +32,7 @@
 - `storm_manifest.parquet`
 - `image_cube.zarr`
 - `sample_index.parquet`
-- `experiment_registry.md`
+- `experiment_registry.csv`
 - `result_table.csv`
 
 ### 2.3 数据版本冻结后再跑主实验
@@ -67,8 +67,8 @@
 
 ### 主要产物
 - 项目主文档
-- `experiment_registry.md`
-- `milestone_status.md`
+- `experiment_registry.csv`
+- `docs/project_status/PROJECT_STATUS.md`
 - 统一的结果汇总表
 
 ### 不直接负责
@@ -85,7 +85,7 @@
 - 补充 `IBTrACS` 做交叉核验
 - 构建风暴级元数据表
 - 生成 `storm_manifest.parquet`
-- 定义质量标记字段
+- 通过 handoff 与 `PROJECT_STATUS.md` 交付 QC notes 和 accepted-risk summary
 
 ### 输入
 - JTWC best-track 数据
@@ -93,14 +93,17 @@
 
 ### 输出
 - `storm_manifest.parquet`
-- `label_qc_report.md`
-- 风暴编号映射表
+- 结构化 handoff reply
+- `PROJECT_STATUS.md` 中的状态同步与 accepted-risk summary
 
 ### 完成标准
 - 时间格式统一
 - `R34` 标签合法
 - 中心位置可插值
 - 风暴编号一致
+
+状态同步：
+截至 `2026-03-26`，线程 `1` 已完成并产出 QC-cleared `storm_manifest_v1` candidate，下游消费者为线程 `2/3/6`。
 
 ---
 
@@ -330,7 +333,7 @@
 
 ### 线程 0 负责
 - `docs/project_status/`
-- `experiments/experiment_registry.md`
+- `experiments/experiment_registry.csv`
 - 里程碑文档和汇总文档
 
 ---
@@ -473,7 +476,7 @@
 
 ## 第 3-4 周
 
-- 线程 1：输出 `storm_manifest v1`
+- 线程 1：输出 `storm_manifest v1`（截至 `2026-03-26` 已完成，供线程 `2/3/6` 消费）
 - 线程 2：输出 `image_cube v0`
 - 线程 3：构建 `sample_index v0`
 - 线程 4：调通基线训练框架
@@ -518,4 +521,3 @@
 - 前期数据和文献并行
 - 中期基线和主模型顺滑衔接
 - 后期结果分析和论文写作不被动等待
-

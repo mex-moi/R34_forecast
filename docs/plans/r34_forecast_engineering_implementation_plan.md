@@ -234,6 +234,8 @@
 - `storm_id`
 - `storm_name`
 - `time`
+- `season`
+- `basin`
 - `lat`
 - `lon`
 - `vmax`
@@ -242,10 +244,9 @@
 - `r34_sw`
 - `r34_nw`
 - `r34_mean`
-- `storm_type`
-- `land_flag`
-- `quality_flag`
-- `source_version`
+- `source`
+
+若后续需要补充 `storm_type`、`land_flag`、`quality_flag` 或 `source_version`，应作为未来扩展字段单独评估，不属于当前冻结的 `storm_manifest_v0`。
 
 构建顺序固定为：
 
@@ -255,7 +256,7 @@
 4. 检查 R34 合法性
 5. 计算 `r34_mean`
 6. 用 IBTrACS 做 storm id 和时间交叉核验
-7. 落地质量标记
+7. 整理 anomaly 分类与 QC notes
 8. 输出 `storm_manifest_v1`
 
 ---
@@ -766,6 +767,9 @@ Level 4 额外输出：
 - 关键字段齐全
 - 异常值和缺失报告齐全
 
+状态同步：
+`storm_manifest_v1` 已于 `2026-03-26` 形成冻结候选；当前 Phase B 剩余未完成项主要在 Himawari / 线程 `2`，不在 T1。
+
 ---
 
 ## Phase C：图像裁剪与样本索引
@@ -883,4 +887,3 @@ Level 4 额外输出：
 - 共享盘是唯一权威数据源
 - Lightning 训练先做单节点多卡
 - 第一阶段优先做“数据资产冻结 + 基线跑通”
-

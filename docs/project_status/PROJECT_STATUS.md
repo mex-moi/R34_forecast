@@ -20,6 +20,7 @@ Current project state:
 - Thin CLI entrypoint skeletons now exist under `scripts/` with shared contract-validation exit semantics.
 - A local CPU development environment is now verified on this machine at D:\miniconda\envs\r34_forecast.
 - The local Git CLI is now available on this machine at `D:\Git\cmd\git.exe`, with the install rooted at `D:\Git`.
+- Local JTWC and IBTrACS raw-data packs are now present under `data/raw/`, and `T1-06 / R3 / I1` has produced a QC-cleared `storm_manifest_v1` freeze candidate under the frozen `storm_manifest_v0` interface.
 - The end-to-end runnable pipeline is not finished yet.
 
 Recommended current focus:
@@ -38,7 +39,7 @@ Recommended current focus:
 | Milestone | Status | Owner thread | Exit criteria | Current note |
 | --- | --- | --- | --- | --- |
 | A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, the local CPU bootstrap on `D:\miniconda`, the local Git CLI on `D:\Git`, and thin CLI entrypoint skeletons are now verified; recurring coordinator refresh remains active |
-| B. Label parsing and manifest | `not_started` | `1` | `storm_manifest_v1` generated with QC notes | JTWC parser is still a stub |
+| B. Label parsing and manifest | `done` | `1` | `storm_manifest_v1` generated with QC notes | JTWC parser baseline, headerless ATCF real-data reader support, ATCF-aware canonical coercion, real-data parser regression coverage, `USA_ATCF_ID`-first IBTrACS cleanup/cross-check, fixture-backed manifest writing, ATCF multi-radii dedupe, stable-storm-id season derivation, duplicate-primary-key validation, and QC notes are now in place; the real-data manifest is freeze-ready under the frozen interface |
 | C. Image cube build | `not_started` | `2` | `image_cube_v1` generated with channel stats and QC notes | Crop geometry exists, image ingestion/build pipeline is missing |
 | D. Sample index and EDA | `not_started` | `3` | `sample_index_v1` generated with split checks and distribution report | Validation helpers exist, full builder is missing |
 | E. Baseline training pipeline | `not_started` | `4` | Frozen data can produce baseline runs and logged results | Persistence and linear trend are present, but training CLI and run pipeline are missing |
@@ -49,7 +50,7 @@ Recommended current focus:
 
 | Artifact | Latest version | Status | Producer thread | Consumer threads | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `storm_manifest.parquet` | `unreleased` | `planned` | `1` | `2, 3, 6` | Schema is discussed in docs, but parser and writer are not implemented |
+| `storm_manifest.parquet` | `storm_manifest_v1` | `done` | `1` | `2, 3, 6` | Fixture-backed parsing, headerless-ATCF real-data parsing, ATCF-aware canonical coercion, `USA_ATCF_ID`-first cross-check reporting, ATCF multi-radii dedupe, stable-storm-id season derivation, and manifest parquet writing now pass validation; a 2026-03-26 real-data smoke now writes a QC-cleared parquet candidate with `9199` rows / `346` storms, `matched=254`, `missing_ibtracs_match=90`, `jtwc_name_conflict=1`, and `name_mismatch=1`; primary key uniqueness and required-field checks pass, and the residual anomalies are documented as accepted risks under the frozen interface |
 | `image_cube.zarr` | `unreleased` | `planned` | `2` | `3, 4, 5` | Channel metadata and crop window helpers exist, cube build pipeline is missing |
 | `sample_index.parquet` | `unreleased` | `partial` | `3` | `4, 5, 6` | Target naming and split-leak checks exist, full sample builder is missing |
 | `experiment_registry.csv` | `v0` | `active` | `0` | `0, 4, 5, 6` | Canonical registry format is now CSV; the Markdown file is explanatory only |
@@ -60,11 +61,11 @@ Recommended current focus:
 | Thread | Focus | Status | Completed so far | Current blocker | Next action |
 | --- | --- | --- | --- | --- | --- |
 | `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, local CPU environment docs, local Git setup docs, and thin CLI entrypoint skeletons | No critical blocker; recurring refresh now depends on downstream handoff cadence and drift reports | Maintain `PROJECT_STATUS`, dispatch T1/T2/T3/T4 work against the frozen contracts, and continue `T0-05` updates |
-| `1` | Labels and metadata | `partial` | JTWC column normalization, required-column checks, IBTrACS crosswalk helper | `parse_best_track_table()` is not implemented | Finish JTWC parser and confirm final manifest fields |
+| `1` | Labels and metadata | `done` | JTWC column normalization, required-column checks, IBTrACS crosswalk helper, fixture-backed JTWC parser baseline, headerless ATCF real-data reader support, ATCF-aware canonical coercion, independent parser regression tests, delimiter/error-path plus ATCF/coercion edge-case fixtures, minimal IBTrACS-integrated mismatch reporting with fixture coverage, manifest builder/writer, connected `build_manifest.py` smoke coverage, local real-data inventory under `data/raw/jtwc/` plus `data/raw/ibtracs/`, gated real-data JTWC regression coverage, `USA_ATCF_ID`-first IBTrACS cleanup, generic-name filtering, ATCF multi-radii dedupe, stable-storm-id season derivation, duplicate-primary-key validation, and QC-classified real-data manifest freeze notes | No contract-layer blocker remains; accepted residual data risks are `WP9*` IBTrACS coverage gaps (`missing_ibtracs_match=90`), `WP232020` JTWC name conflict, and `WP232019` cross-source alias mismatch | Handoff the QC-frozen `storm_manifest_v1` candidate to threads `0/2/3/6` and let downstream builders consume the frozen interface |
 | `2` | Satellite imagery and crops | `partial` | Himawari channel metadata, frame schedule helper, crop window helper | No reader, aligner, or `image_cube` writer yet | Define raw-image adapter and `image_cube` build path |
-| `3` | Sample building and EDA | `partial` | Manifest validation, `r34_mean` helper, target column naming, split leakage check | No full sample assembly logic and no EDA outputs yet | Implement sample index builder after upstream contracts freeze |
+| `3` | Sample building and EDA | `partial` | Manifest validation, `r34_mean` helper, target column naming, split leakage check | No full sample assembly logic and no EDA outputs yet | Consume the frozen `storm_manifest_v1` candidate and implement the sample index builder |
 | `4` | Training framework and baselines | `partial` | YAML loader, persistence baseline, linear-trend baseline, verified local CPU environment on `D:\miniconda\envs\r34_forecast`, and thin `train_baseline.py` CLI contract validation | Runnable baseline execution and result export are still pending | Wire the real baseline pipeline into the thin CLI once `sample_index_v0` is available |
-| `5` | Main model and ablations | `blocked` | Model spec dataclasses and config file | No training skeleton, no forward pass, data not frozen | Wait for frozen `sample_index` and baseline pipeline, then implement model core |
+| `5` | Main model and ablations | `blocked` | Model spec dataclasses and config file | No training skeleton, no forward pass, and no frozen `sample_index` yet | Wait for frozen `sample_index` and baseline pipeline, then implement model core |
 | `6` | Evaluation and paper support | `partial` | Core metrics, grouped evaluation helper, and thin `evaluate_run.py` CLI contract validation | No grouped export writer, case-study pipeline, or paper-summary generator yet | Add result formatting/export once baseline runs are available |
 
 ## 5. Cross-thread blockers
@@ -153,6 +154,9 @@ Resume rule:
 | `2026-03-25` | `shared_contract_drift` | `src/r34_forecast/utils/registry.py` already wrote CSV while the documented registry lived in `experiment_registry.md` | Freeze the canonical experiment registry as `experiments/experiment_registry.csv`; keep the Markdown file explanatory only | `src/r34_forecast/utils/registry.py`, `experiments/experiment_registry.csv` | `0, 4, 5, 6` | All registry readers and prompts reference the CSV path |
 | `2026-03-25` | `shared_contract_drift` | Shared artifact contracts were described in multiple docs without one machine-readable source | Freeze `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0` in `src/r34_forecast/data/contracts.py`, then mirror them in `docs/contracts/` and `tests/fixtures/` | `src/r34_forecast/data/contracts.py`, `docs/contracts/`, `tests/fixtures/` | `0, 1, 3, 4, 5, 6` | Downstream tasks use the code schema, matching docs, and frozen fixtures together |
 | `2026-03-26` | `shared_contract_drift` | Older planning text still used `train_model` while the frozen CLI contract and task prompts used `train_main_model` | Freeze `train_main_model` as the canonical main-model entrypoint and align scripts/docs to that name | `scripts/README.md`, `docs/project_status/PROJECT_STATUS.md`, `docs/plans/r34_forecast_engineering_implementation_plan.md` | `0, 4, 5, 6` | CLI docs, status, and prompts all reference `train_main_model` |
+| `2026-03-26` | `minor_drift` | T1 status text assumed the real-data packs were missing, but local JTWC and IBTrACS raw files are now present and the verified blocker is parser/crosswalk compatibility | Reopen thread `1` as `T1-01 / R1 / I2` through `T1-05 / R2 / I2` for real-data compatibility while keeping the frozen schema, artifact path, and CLI contract unchanged | `docs/project_status/PROJECT_STATUS.md`, verified smoke results from `scripts/build_manifest.py` against `data/raw/jtwc/` and `data/raw/ibtracs/` | `0, 1, 2, 3, 6` | `T1-01 / R1 / I2` is dispatched, downstream consumers wait for a first real-data manifest candidate, and `T1-06 / R3 / I1` stays blocked until QC inputs exist |
+| `2026-03-26` | `minor_drift` | The real IBTrACS WP CSV includes a non-data units row and JTWC `WPNNYYYY` ids align with `USA_ATCF_ID`, not `SID` | Filter non-data season rows, keep `SID` for provenance, and use `USA_ATCF_ID` as the primary real-data cross-check key while leaving the report schema unchanged | `src/r34_forecast/data/labels/ibtracs.py`, `tests/test_ibtracs_crosscheck.py`, `docs/project_status/PROJECT_STATUS.md`, and real-data smoke via `scripts/build_manifest.py` | `0, 1, 2, 3, 6` | `PROJECT_STATUS.md`, `T1_TASK_PROMPTS.md`, and downstream handoff notes all describe `USA_ATCF_ID`-first real-data matching |
+| `2026-03-26` | `minor_drift` | Real JTWC ATCF files carry multiple wind-radius rows per `storm_id/time`, cross-year storms need a stable season source, and IBTrACS `track_type` can create false ambiguous matches in the real-data smoke | Keep only `34 kt` rows or all-zero placeholders for manifest inputs, derive `season` from the stable `storm_id` year, prefer `track_type=main` when present, and keep the frozen schema, artifact path, and CLI contract unchanged while classifying the remaining `WP9*` / name anomalies as accepted data risks | `src/r34_forecast/data/labels/jtwc.py`, `src/r34_forecast/data/labels/ibtracs.py`, `src/r34_forecast/data/build_dataset/manifest.py`, `tests/`, `docs/project_status/PROJECT_STATUS.md`, and verified real-data smoke via `scripts/build_manifest.py` | `0, 1, 2, 3, 6` | Downstream threads consume the QC-frozen manifest under the existing interface, and accepted residual anomalies remain documented as data-level risks rather than contract drift |
 
 ## 7. Thread update template
 
@@ -197,7 +201,12 @@ Task status values:
 | --- | --- | --- | --- | --- | --- | --- |
 | `P0` | `T0-04` | `0` | `R1` | `I1` | `done` | Ship thin CLI entrypoint skeletons with shared contract-validation semantics |
 | `P0` | `T0-05` | `0` | `R1` | `I1` | `done` | Refresh blockers, drift notes, and handoff guidance after the CLI skeleton landing |
-| `P1` | `T1-01` | `1` | `R1` | `I1` | `todo` | Implement JTWC raw-file reader and normalized table loader |
+| `P1` | `T1-01` | `1` | `R1` | `I2` | `done` | Stabilize the JTWC raw-file reader against headerless real-data ATCF `.dat` files while preserving the fixture path |
+| `P1` | `T1-02` | `1` | `R1` | `I2` | `done` | Extend canonical coercion to real JTWC time, lat/lon, storm ID, and storm-name encodings after the parser baseline is accepted |
+| `P1` | `T1-03` | `1` | `R1` | `I2` | `done` | Add real-data regression tests and edge-case fixtures without reopening the frozen schema |
+| `P1` | `T1-04` | `1` | `R2` | `I2` | `done` | Validate real-data IBTrACS cross-check semantics, prioritizing `USA_ATCF_ID` alignment without changing the report schema |
+| `P1` | `T1-05` | `1` | `R2` | `I2` | `done` | Rebuild the manifest writer path on top of the accepted real-data parser/cross-check baseline and produce a first real-data candidate |
+| `P1` | `T1-06` | `1` | `R3` | `I1` | `done` | Run real-data manifest QC, classify residual anomalies as accepted risks, and promote the frozen `storm_manifest_v1` candidate |
 | `P1` | `T2-01` | `2` | `R1` | `I1` | `todo` | Define raw Himawari adapter and input file contract |
 | `P1` | `T3-01` | `3` | `R1` | `I1` | `todo` | Draft sample-index builder around frozen field names |
 | `P1` | `T4-01` | `4` | `R1` | `I1` | `in_progress` | Restore config-loading environment and baseline run contract |
@@ -287,3 +296,5 @@ When assigning a task to any thread, use [TASK_PROMPT_TEMPLATE.md](./TASK_PROMPT
 to ensure the prompt always includes `task_id`, `round`, `iteration`, goal, context docs,
 context code, write scope, forbidden scope, deliverables, done criteria, verification,
 and the handoff format.
+
+
