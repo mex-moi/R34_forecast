@@ -8,6 +8,7 @@ __pycache__/
 .coverage.*
 htmlcov/
 pytest-cache-files-*/
+tests/tmp*/
 
 # Packaging
 *.egg-info/

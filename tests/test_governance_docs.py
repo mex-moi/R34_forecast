@@ -14,7 +14,7 @@ class GovernanceDocsTest(unittest.TestCase):
     def test_runbook_contains_canonical_commands_and_inactive_items(self) -> None:
         text = (ROOT / "docs" / "llm_execution_runbook.md").read_text(encoding="utf-8")
         self.assertIn('python -m pip install -e ".[dev]"', text)
-        self.assertIn("python -m compileall src tests", text)
+        self.assertIn("python -m compileall src tests scripts", text)
         self.assertIn("python -m pytest -q", text)
         self.assertIn("dual_scale_temporal.forward()", text)
         self.assertIn("Lightning", text)
@@ -64,8 +64,17 @@ class GovernanceDocsTest(unittest.TestCase):
         self.assertIn("docs/contracts/README.md", readme)
         self.assertIn("docs/llm_execution_runbook.md", readme)
         self.assertIn("docs/git_strategy.md", readme)
+        self.assertIn("Thin CLI entrypoint skeletons", readme)
+        self.assertIn("python -m compileall src tests scripts", readme)
         self.assertIn("tests/fixtures", architecture)
         self.assertIn("src/r34_forecast/data/contracts.py", architecture)
+
+    def test_scripts_readme_tracks_exit_semantics(self) -> None:
+        scripts_readme = (ROOT / "scripts" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("entrypoint skeleton available", scripts_readme)
+        self.assertIn("`2`", scripts_readme)
+        self.assertIn("`3`", scripts_readme)
+        self.assertIn("--config PATH", scripts_readme)
 
 
 if __name__ == "__main__":

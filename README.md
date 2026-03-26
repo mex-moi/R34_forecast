@@ -19,7 +19,7 @@ R34_forecast/
   docs/                  Architecture, contracts, plans, runbook, and status docs
   experiments/           Experiment registry and result exports
   notebooks/             EDA and case-study notebooks
-  scripts/               Thin CLI contract definitions
+  scripts/               Thin CLI entrypoint skeletons
   src/r34_forecast/      Python package for data, models, training, and eval
   tests/                 Contract tests and frozen fixtures
 ```
@@ -46,7 +46,7 @@ Verified local machine setup on `2026-03-26`:
 - Verified CPU environment: `D:\miniconda\envs\r34_forecast`
 - Verified Python version: `3.11.15`
 - Project install mode: editable via `python -m pip install -e . --no-deps`
-- Verification status: import smoke passed, `python -m compileall src tests` passed, `python -m pytest -q` passed with `12 passed, 12 subtests passed`
+- Verification status: import smoke passed, `python -m compileall src tests scripts` passed, `python -m pytest -q` passed with `12 passed, 12 subtests passed`
 - GPU environment is still a documented template and has not been created on this machine yet.
 
 CPU environment:
@@ -118,7 +118,7 @@ Suggested validation after activation:
 ```powershell
 python --version
 python -c "import numpy,pandas,pyarrow,yaml,xarray,zarr,torch,r34_forecast"
-python -m compileall src tests
+python -m compileall src tests scripts
 python -m pytest -q
 ```
 

@@ -108,7 +108,7 @@
 - `build_image_cube`
 - `build_sample_index`
 - `train_baseline`
-- `train_model`
+- `train_main_model`
 - `evaluate_run`
 
 后续可补：

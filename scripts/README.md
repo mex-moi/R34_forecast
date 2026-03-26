@@ -1,19 +1,33 @@
 # Scripts
 
-This directory is reserved for thin CLI wrappers around the package code.
+This directory now contains thin CLI entrypoint skeletons around the package code.
 
-The current round freezes CLI contracts only. Scripts should remain thin parameter bridges; business logic belongs in `src/r34_forecast/`.
+The current round freezes CLI contracts and adds runnable parameter-bridge shells only.
+Scripts must remain thin; business logic belongs in `src/r34_forecast/`.
 
 ## Canonical CLI contracts
 
 | Entry point | Primary input | Primary output | Status |
 | --- | --- | --- | --- |
-| `build_manifest.py` | raw JTWC/IBTrACS inputs + data config | `data/interim/storm_manifest/storm_manifest.parquet` | contract frozen, implementation pending |
-| `build_image_cube.py` | raw Himawari inputs + data config | `data/interim/image_cube/image_cube.zarr` | contract frozen, implementation pending |
-| `build_sample_index.py` | `storm_manifest_v0` + `image_cube_v0` + data config | `data/interim/sample_index/sample_index.parquet` | contract frozen, implementation pending |
-| `train_baseline.py` | `sample_index_v0` + baseline config | run outputs + `experiments/results/result_table.csv` | contract frozen, implementation pending |
-| `train_main_model.py` | `sample_index_v0` + model config | run outputs + checkpoints + `experiments/results/result_table.csv` | contract frozen, implementation pending |
-| `evaluate_run.py` | `result_table_v0` + eval config | grouped metrics and paper-ready summaries | contract frozen, implementation pending |
+| `build_manifest.py` | raw JTWC/IBTrACS inputs + data config | `data/interim/storm_manifest/storm_manifest.parquet` | entrypoint skeleton available |
+| `build_image_cube.py` | raw Himawari inputs + data config | `data/interim/image_cube/image_cube.zarr` | entrypoint skeleton available |
+| `build_sample_index.py` | `storm_manifest_v0` + `image_cube_v0` + data config | `data/interim/sample_index/sample_index.parquet` | entrypoint skeleton available |
+| `train_baseline.py` | `sample_index_v0` + baseline config | run outputs + `experiments/results/result_table.csv` | entrypoint skeleton available |
+| `train_main_model.py` | `sample_index_v0` + model config | run outputs + checkpoints + `experiments/results/result_table.csv` | entrypoint skeleton available |
+| `evaluate_run.py` | `result_table_v0` + eval config | grouped metrics and paper-ready summaries | entrypoint skeleton available |
+
+## Shared CLI rules
+
+- Every script requires `--config PATH`.
+- Every script accepts `--repo-root PATH` to resolve canonical default paths from the repository root.
+- Task-specific inputs and outputs can be overridden, but omitted paths fall back to the canonical artifact layout under `data/` and `experiments/`.
+- Scripts perform config loading plus path-level contract validation only. They do not execute the underlying data build, training, or evaluation logic yet.
+
+## Current exit semantics
+
+- `0`: normal argparse help or explicit success paths added by future implementations
+- `2`: contract blocked, such as missing config or missing upstream inputs
+- `3`: contract validated, but the owning downstream thread still needs to implement the real business logic
 
 ## Rules
 

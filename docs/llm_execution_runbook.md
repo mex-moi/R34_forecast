@@ -11,7 +11,7 @@ Active work in this round:
 - freeze `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0`
 - maintain code contracts, contract docs, and frozen fixtures as one system
 - add contract tests, smoke tests, and prompt-grounding rules
-- define thin CLI contracts without implementing thick business logic
+- keep thin CLI entrypoint skeletons aligned with the frozen contracts without implementing thick business logic
 
 Inactive future items in this round:
 
@@ -61,7 +61,7 @@ Verified local CPU environment on this machine (`2026-03-26`):
 - `python --version`: `3.11.15`
 - Editable install completed with `python -m pip install -e . --no-deps`
 - Import smoke passed for `numpy`, `pandas`, `pyarrow`, `yaml`, `xarray`, `zarr`, `torch`, and `r34_forecast`
-- `python -m compileall src tests` passed
+- `python -m compileall src tests scripts` passed
 - `python -m pytest -q` passed with `12 passed, 12 subtests passed`
 - `r34_forecast_gpu` remains a template-only environment on this machine.
 
@@ -122,7 +122,7 @@ python -m pip install -e ".[dev]"
 Canonical syntax smoke:
 
 ```powershell
-python -m compileall src tests
+python -m compileall src tests scripts
 ```
 
 Canonical test command:

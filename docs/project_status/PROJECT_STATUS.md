@@ -17,6 +17,7 @@ Current project state:
 - Core configs for data, baselines, model, and evaluation already exist.
 - Machine-readable schemas for `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0` are now frozen in code.
 - Human-readable contract docs, frozen fixtures, contract tests, and the execution runbook now exist.
+- Thin CLI entrypoint skeletons now exist under `scripts/` with shared contract-validation exit semantics.
 - A local CPU development environment is now verified on this machine at D:\miniconda\envs\r34_forecast.
 - The local Git CLI is now available on this machine at `D:\Git\cmd\git.exe`, with the install rooted at `D:\Git`.
 - The end-to-end runnable pipeline is not finished yet.
@@ -25,17 +26,18 @@ Recommended current focus:
 
 1. Resume upstream implementation against the frozen contracts and fixtures.
 2. Complete upstream data builders before starting formal training work.
-3. Keep all thread updates in this file and the canonical CSV experiment registry.
-4. Dispatch new work from the detailed task board below, not from thread names alone.
-5. Use the task prompt template plus the runbook, contract docs, and fixtures when assigning work.
-6. For repeatable work, keep the same `task_id`, keep the same `round`, and only increase `iteration`.
-7. Keep task branches, commit messages, and milestone tags aligned with `task_id / round / iteration / artifact version`.
+3. Use the thin CLI skeletons for stable entrypoint names and contract-boundary checks, not for thick business logic.
+4. Keep all thread updates in this file and the canonical CSV experiment registry.
+5. Dispatch new work from the detailed task board below, not from thread names alone.
+6. Use the task prompt template plus the runbook, contract docs, and fixtures when assigning work.
+7. For repeatable work, keep the same `task_id`, keep the same `round`, and only increase `iteration`.
+8. Keep task branches, commit messages, and milestone tags aligned with `task_id / round / iteration / artifact version`.
 
 ## 2. Milestone board
 
 | Milestone | Status | Owner thread | Exit criteria | Current note |
 | --- | --- | --- | --- | --- |
-| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, the local CPU bootstrap on `D:\miniconda`, and the local Git CLI on `D:\Git` are now verified; thin CLI wrappers still need follow-through |
+| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, the local CPU bootstrap on `D:\miniconda`, the local Git CLI on `D:\Git`, and thin CLI entrypoint skeletons are now verified; recurring coordinator refresh remains active |
 | B. Label parsing and manifest | `not_started` | `1` | `storm_manifest_v1` generated with QC notes | JTWC parser is still a stub |
 | C. Image cube build | `not_started` | `2` | `image_cube_v1` generated with channel stats and QC notes | Crop geometry exists, image ingestion/build pipeline is missing |
 | D. Sample index and EDA | `not_started` | `3` | `sample_index_v1` generated with split checks and distribution report | Validation helpers exist, full builder is missing |
@@ -57,19 +59,18 @@ Recommended current focus:
 
 | Thread | Focus | Status | Completed so far | Current blocker | Next action |
 | --- | --- | --- | --- | --- | --- |
-| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, local CPU environment docs, and local Git setup docs | Thin CLI wrappers still need follow-through | Maintain `PROJECT_STATUS`, record drift decisions, and hand frozen contracts to downstream threads |
+| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, local CPU environment docs, local Git setup docs, and thin CLI entrypoint skeletons | No critical blocker; recurring refresh now depends on downstream handoff cadence and drift reports | Maintain `PROJECT_STATUS`, dispatch T1/T2/T3/T4 work against the frozen contracts, and continue `T0-05` updates |
 | `1` | Labels and metadata | `partial` | JTWC column normalization, required-column checks, IBTrACS crosswalk helper | `parse_best_track_table()` is not implemented | Finish JTWC parser and confirm final manifest fields |
 | `2` | Satellite imagery and crops | `partial` | Himawari channel metadata, frame schedule helper, crop window helper | No reader, aligner, or `image_cube` writer yet | Define raw-image adapter and `image_cube` build path |
 | `3` | Sample building and EDA | `partial` | Manifest validation, `r34_mean` helper, target column naming, split leakage check | No full sample assembly logic and no EDA outputs yet | Implement sample index builder after upstream contracts freeze |
-| `4` | Training framework and baselines | `partial` | YAML loader, persistence baseline, linear-trend baseline, and verified local CPU environment on `D:\miniconda\envs\r34_forecast` | Baseline run pipeline is still pending | Validate baseline configs against the verified local environment and add a runnable baseline pipeline |
+| `4` | Training framework and baselines | `partial` | YAML loader, persistence baseline, linear-trend baseline, verified local CPU environment on `D:\miniconda\envs\r34_forecast`, and thin `train_baseline.py` CLI contract validation | Runnable baseline execution and result export are still pending | Wire the real baseline pipeline into the thin CLI once `sample_index_v0` is available |
 | `5` | Main model and ablations | `blocked` | Model spec dataclasses and config file | No training skeleton, no forward pass, data not frozen | Wait for frozen `sample_index` and baseline pipeline, then implement model core |
-| `6` | Evaluation and paper support | `partial` | Core metrics and grouped evaluation helper | No result export, grouped report writer, or case-study pipeline | Add result formatting/export once baseline runs are available |
+| `6` | Evaluation and paper support | `partial` | Core metrics, grouped evaluation helper, and thin `evaluate_run.py` CLI contract validation | No grouped export writer, case-study pipeline, or paper-summary generator yet | Add result formatting/export once baseline runs are available |
 
 ## 5. Cross-thread blockers
 
 | Blocker | Impact | Owner | Resolution target |
 | --- | --- | --- | --- |
-| `scripts/` still has documented contracts but no runnable thin wrappers | Threads cannot hand off work through stable command entrypoints yet | `0, 4` | Add thin CLIs for build and train stages against the frozen contracts |
 | Main model contract is ahead of data/training readiness | Thread `5` would otherwise churn on unstable interfaces | `0, 5` | Delay formal model work until data and baseline interfaces are frozen |
 | `image_cube` is still frozen only at the metadata-example level | Thread `2` still needs to turn the contract into a real builder without changing downstream interfaces | `0, 2` | Implement thread `2` against the documented metadata surface and raise drift if the contract is insufficient |
 
@@ -151,6 +152,7 @@ Resume rule:
 | --- | --- | --- | --- | --- | --- | --- |
 | `2026-03-25` | `shared_contract_drift` | `src/r34_forecast/utils/registry.py` already wrote CSV while the documented registry lived in `experiment_registry.md` | Freeze the canonical experiment registry as `experiments/experiment_registry.csv`; keep the Markdown file explanatory only | `src/r34_forecast/utils/registry.py`, `experiments/experiment_registry.csv` | `0, 4, 5, 6` | All registry readers and prompts reference the CSV path |
 | `2026-03-25` | `shared_contract_drift` | Shared artifact contracts were described in multiple docs without one machine-readable source | Freeze `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0` in `src/r34_forecast/data/contracts.py`, then mirror them in `docs/contracts/` and `tests/fixtures/` | `src/r34_forecast/data/contracts.py`, `docs/contracts/`, `tests/fixtures/` | `0, 1, 3, 4, 5, 6` | Downstream tasks use the code schema, matching docs, and frozen fixtures together |
+| `2026-03-26` | `shared_contract_drift` | Older planning text still used `train_model` while the frozen CLI contract and task prompts used `train_main_model` | Freeze `train_main_model` as the canonical main-model entrypoint and align scripts/docs to that name | `scripts/README.md`, `docs/project_status/PROJECT_STATUS.md`, `docs/plans/r34_forecast_engineering_implementation_plan.md` | `0, 4, 5, 6` | CLI docs, status, and prompts all reference `train_main_model` |
 
 ## 7. Thread update template
 
@@ -193,9 +195,8 @@ Task status values:
 
 | Priority | Task ID | Thread | Round | Iteration | Status | Goal |
 | --- | --- | --- | --- | --- | --- | --- |
-| `P0` | `T0-01` | `0` | `R1` | `I1` | `done` | Freeze canonical `storm_manifest` schema in code and docs |
-| `P0` | `T0-02` | `0` | `R1` | `I1` | `done` | Freeze canonical `sample_index` schema in code and docs |
-| `P0` | `T0-03` | `0` | `R1` | `I1` | `done` | Add `tests/` scaffold for contract and smoke tests |
+| `P0` | `T0-04` | `0` | `R1` | `I1` | `done` | Ship thin CLI entrypoint skeletons with shared contract-validation semantics |
+| `P0` | `T0-05` | `0` | `R1` | `I1` | `done` | Refresh blockers, drift notes, and handoff guidance after the CLI skeleton landing |
 | `P1` | `T1-01` | `1` | `R1` | `I1` | `todo` | Implement JTWC raw-file reader and normalized table loader |
 | `P1` | `T2-01` | `2` | `R1` | `I1` | `todo` | Define raw Himawari adapter and input file contract |
 | `P1` | `T3-01` | `3` | `R1` | `I1` | `todo` | Draft sample-index builder around frozen field names |
@@ -220,7 +221,7 @@ Known iterative families:
 - `T0-01 / R1`: freeze canonical `storm_manifest` fields and required columns in code and docs.
 - `T0-02 / R1`: freeze canonical `sample_index` fields, target names, and split rules.
 - `T0-03 / R1`: add contract tests for manifest, sample index, metrics, and paths.
-- `T0-04 / R1`: define thin CLI contracts for build, train, and eval entrypoints.
+- `T0-04 / R1`: define and ship thin CLI skeletons for build, train, and eval entrypoints.
 - `T0-05 / Rn / I{n}`: refresh blockers, versions, and handoff notes every iteration.
 
 ### Thread 1: labels and metadata
