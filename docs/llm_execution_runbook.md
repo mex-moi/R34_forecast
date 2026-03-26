@@ -54,6 +54,8 @@ Read-only unless the task explicitly says otherwise:
 
 Verified local CPU environment on this machine (`2026-03-26`):
 
+- Git root: `D:\Git`
+- Verified Git CLI: `D:\Git\cmd\git.exe`
 - Conda root: `D:\miniconda`
 - Environment prefix: `D:\miniconda\envs\r34_forecast`
 - `python --version`: `3.11.15`
@@ -129,6 +131,13 @@ Canonical test command:
 python -m pytest -q
 ```
 
+Canonical Git check on this machine:
+
+```powershell
+& 'D:\Git\cmd\git.exe' --version
+& 'D:\Git\cmd\git.exe' -C 'D:\project\R34_forecast' status -sb
+```
+
 Suggested import smoke inside the activated Conda environment:
 
 ```powershell
@@ -145,6 +154,8 @@ python -c "import torch; print(torch.version.cuda)"
 Use `conda create` as the default setup flow. Keep `environment.yml` and `environment.gpu.yml` as reference manifests that mirror the documented package sets. This repository is currently verified against `D:\miniconda`; use the GPU package set only on an NVIDIA machine, and confirm the driver supports `CUDA 12.1` before installation. If the driver does not support `CUDA 12.1`, adjust `pytorch-cuda` to a compatible version before installation.
 
 If `conda` reports `non-default solver backend (libmamba) ... not recognized`, rerun the create command with `--solver classic`.
+
+If a fresh PowerShell session does not resolve `git` yet, reopen the shell or call `& 'D:\Git\cmd\git.exe' ...` directly.
 
 If install or test bootstrap fails because dependencies cannot be downloaded or are missing locally, record the blocker precisely. Do not workaround by changing the contract to match the broken environment.
 
@@ -212,7 +223,3 @@ Every new task prompt that touches a shared contract must cite:
 - the drift rules in `docs/project_status/PROJECT_STATUS.md`
 
 A prompt is not considered ready for execution until these references are present.
-
-
-
-

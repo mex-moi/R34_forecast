@@ -92,6 +92,7 @@ Create milestone tags when one of these becomes true:
 
 This repository is configured locally to prefer the intended workflow:
 
+- Verified Git executable on this machine: `D:\Git\cmd\git.exe` with the install rooted at `D:\Git`
 - `pull.rebase = true`
 - `merge.ff = only`
 - `commit.template = .gitmessage.txt`
@@ -103,3 +104,5 @@ git config --local pull.rebase true
 git config --local merge.ff only
 git config --local commit.template .gitmessage.txt
 ```
+
+If a PowerShell session has not refreshed `PATH` yet, run the same commands through `& 'D:\Git\cmd\git.exe' ...` or reopen the shell first.

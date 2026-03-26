@@ -18,6 +18,7 @@ Current project state:
 - Machine-readable schemas for `storm_manifest_v0`, `sample_index_v0`, and `result_table_v0` are now frozen in code.
 - Human-readable contract docs, frozen fixtures, contract tests, and the execution runbook now exist.
 - A local CPU development environment is now verified on this machine at D:\miniconda\envs\r34_forecast.
+- The local Git CLI is now available on this machine at `D:\Git\cmd\git.exe`, with the install rooted at `D:\Git`.
 - The end-to-end runnable pipeline is not finished yet.
 
 Recommended current focus:
@@ -34,7 +35,7 @@ Recommended current focus:
 
 | Milestone | Status | Owner thread | Exit criteria | Current note |
 | --- | --- | --- | --- | --- |
-| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, and the local CPU bootstrap on `D:\miniconda` are now verified; thin CLI wrappers still need follow-through |
+| A. Infrastructure and contracts | `in_progress` | `0` | Shared schema, paths, config loading, and status rules frozen | Core schemas, contract docs, fixtures, runbook, CSV registry, the local CPU bootstrap on `D:\miniconda`, and the local Git CLI on `D:\Git` are now verified; thin CLI wrappers still need follow-through |
 | B. Label parsing and manifest | `not_started` | `1` | `storm_manifest_v1` generated with QC notes | JTWC parser is still a stub |
 | C. Image cube build | `not_started` | `2` | `image_cube_v1` generated with channel stats and QC notes | Crop geometry exists, image ingestion/build pipeline is missing |
 | D. Sample index and EDA | `not_started` | `3` | `sample_index_v1` generated with split checks and distribution report | Validation helpers exist, full builder is missing |
@@ -56,7 +57,7 @@ Recommended current focus:
 
 | Thread | Focus | Status | Completed so far | Current blocker | Next action |
 | --- | --- | --- | --- | --- | --- |
-| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, and local CPU environment docs | Thin CLI wrappers still need follow-through | Maintain `PROJECT_STATUS`, record drift decisions, and hand frozen contracts to downstream threads |
+| `0` | Coordination and integration | `in_progress` | Architecture docs, frozen schemas, contract docs, runbook, fixtures, CSV experiment registry, local CPU environment docs, and local Git setup docs | Thin CLI wrappers still need follow-through | Maintain `PROJECT_STATUS`, record drift decisions, and hand frozen contracts to downstream threads |
 | `1` | Labels and metadata | `partial` | JTWC column normalization, required-column checks, IBTrACS crosswalk helper | `parse_best_track_table()` is not implemented | Finish JTWC parser and confirm final manifest fields |
 | `2` | Satellite imagery and crops | `partial` | Himawari channel metadata, frame schedule helper, crop window helper | No reader, aligner, or `image_cube` writer yet | Define raw-image adapter and `image_cube` build path |
 | `3` | Sample building and EDA | `partial` | Manifest validation, `r34_mean` helper, target column naming, split leakage check | No full sample assembly logic and no EDA outputs yet | Implement sample index builder after upstream contracts freeze |
@@ -285,6 +286,3 @@ When assigning a task to any thread, use [TASK_PROMPT_TEMPLATE.md](./TASK_PROMPT
 to ensure the prompt always includes `task_id`, `round`, `iteration`, goal, context docs,
 context code, write scope, forbidden scope, deliverables, done criteria, verification,
 and the handoff format.
-
-
-

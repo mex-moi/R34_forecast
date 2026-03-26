@@ -40,6 +40,8 @@ The recommended local bootstrap path is `conda create` plus an editable install 
 
 Verified local machine setup on `2026-03-26`:
 
+- Git root: `D:\Git`
+- Verified Git CLI: `D:\Git\cmd\git.exe`
 - Conda root: `D:\miniconda`
 - Verified CPU environment: `D:\miniconda\envs\r34_forecast`
 - Verified Python version: `3.11.15`
@@ -103,6 +105,7 @@ python -m pip install -e . --no-deps
 
 Notes:
 
+- This machine's verified Git install lives at `D:\Git`; if a fresh PowerShell session does not resolve `git` yet, reopen the shell or call `& 'D:\Git\cmd\git.exe' ...` directly.
 - `environment.yml` and `environment.gpu.yml` are reference manifests that mirror the package sets documented above.
 - The recommended setup flow is now the explicit `conda create` command shown in this section.
 - Before using the GPU environment, confirm the target machine's NVIDIA driver supports `CUDA 12.1`; if not, adjust `pytorch-cuda` to a compatible version.
@@ -146,6 +149,3 @@ The Markdown file in the same folder is explanatory only.
 - Use [experiment_registry.csv](./experiments/experiment_registry.csv) and milestone tags rather than long-lived experiment branches.
 - Keep raw data, interim data, processed data, checkpoints, logs, and local caches out of Git history.
 - Detailed rules live in [docs/git_strategy.md](./docs/git_strategy.md).
-
-
-
